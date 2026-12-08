@@ -1,0 +1,666 @@
+@import "tailwindcss";
+@import "viewerjs/dist/viewer.css";
+@source "../app";
+@source "../components";
+
+:root {
+  --background: #f7f7f6;
+  --foreground: oklch(0.22 0.01 70);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.23 0.012 98.8);
+  --primary: #e25700;
+  --primary-foreground: oklch(0.985 0.002 106.4);
+  --muted: oklch(0.95 0.008 80);
+  --muted-foreground: oklch(0.48 0.018 70);
+  --accent: oklch(0.94 0.02 70);
+  --accent-foreground: oklch(0.23 0.012 98.8);
+  --destructive: oklch(0.58 0.2 27.3);
+  --input: oklch(0.85 0.012 75);
+  --ring: oklch(0.61 0.16 55);
+  --sidebar: #050505;
+  --sidebar-foreground: oklch(0.96 0.005 80);
+  --sidebar-accent: oklch(0.31 0.018 65);
+  --sidebar-accent-foreground: oklch(0.985 0.002 106.4);
+  --brand-accent: #e25700;
+  --brand-accent-soft: rgba(226, 87, 0, .12);
+  --brand-accent-strong: #f79a55;
+  --brand-hover: #fff4e9;
+}
+
+.theme-g8 {
+  --background: #f7f7f6;
+  --foreground: oklch(0.22 0.01 70);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.23 0.012 98.8);
+  --primary: #e25700;
+  --primary-foreground: oklch(0.985 0.002 106.4);
+  --muted: oklch(0.95 0.008 80);
+  --muted-foreground: oklch(0.48 0.018 70);
+  --accent: oklch(0.94 0.02 70);
+  --accent-foreground: oklch(0.23 0.012 98.8);
+  --input: oklch(0.85 0.012 75);
+  --ring: oklch(0.61 0.16 55);
+  --sidebar: #050505;
+  --sidebar-foreground: oklch(0.96 0.005 80);
+  --sidebar-accent: oklch(0.31 0.018 65);
+  --sidebar-accent-foreground: oklch(0.985 0.002 106.4);
+  --brand-accent: #e25700;
+  --brand-accent-soft: rgba(226, 87, 0, .12);
+  --brand-accent-strong: #f79a55;
+  --brand-hover: #fff4e9;
+}
+
+.theme-lotopay {
+  --background: #f7f7f5;
+  --foreground: #343637;
+  --card: #ffffff;
+  --card-foreground: #343637;
+  --primary: #ffc000;
+  --primary-foreground: #343637;
+  --muted: #eeefec;
+  --muted-foreground: #606365;
+  --accent: #fff3c4;
+  --accent-foreground: #523500;
+  --input: #d7d9d6;
+  --ring: #a66a00;
+  --sidebar: #343637;
+  --sidebar-foreground: #ffffff;
+  --sidebar-accent: #45484a;
+  --sidebar-accent-foreground: #ffffff;
+  /* Darker support color keeps small links and chart labels readable on white. */
+  --brand-accent: #a65b00;
+  --brand-support: #d77a00;
+  --brand-support-soft: #fff0dc;
+  --brand-support-ink: #8c4a00;
+  --brand-accent-soft: rgba(215, 122, 0, .16);
+  --brand-accent-strong: #ffc000;
+  --brand-hover: #fffbeb;
+  --brand-cta: #ffc000;
+  --brand-cta-hover: #ffca28;
+  --brand-gradient: linear-gradient(135deg, #343637, #45484a);
+  --credit-brand-accent: #ffc000;
+  --credit-brand-end: #343637;
+  --auth-panel: #232526;
+  --auth-copy-muted: rgba(255, 255, 255, .64);
+  --auth-copy-soft: rgba(255, 255, 255, .78);
+  --auth-ssl-bg: rgba(255, 192, 0, .12);
+  --auth-ssl-border: rgba(255, 192, 0, .34);
+  --auth-ssl-shadow: rgba(255, 192, 0, .12);
+  --font-sans: var(--font-inter), Arial, sans-serif;
+  --color-orange-50: #fff8ef;
+  --color-orange-100: #ffebd0;
+  --color-orange-200: #ffd3a0;
+  --color-orange-300: #ffb766;
+  --color-orange-400: #ee9631;
+  --color-orange-500: #d77a00;
+  --color-orange-600: #ad5f00;
+  --color-orange-700: #8c4a00;
+  --color-orange-800: #703c08;
+  --color-orange-900: #58310c;
+  --color-orange-950: #321a04;
+  --color-cyan-50: #fff8ef;
+  --color-cyan-100: #ffebd0;
+  --color-cyan-200: #ffd3a0;
+  --color-cyan-300: #ffb766;
+  --color-cyan-400: #ee9631;
+  --color-cyan-500: #d77a00;
+  --color-cyan-600: #ad5f00;
+  --color-cyan-700: #8c4a00;
+  --color-cyan-800: #703c08;
+  --color-cyan-900: #58310c;
+  --color-cyan-950: #321a04;
+}
+
+.theme-lotopay body { font-family: var(--font-inter), Arial, sans-serif; }
+.theme-lotopay aside { background: var(--sidebar); }
+.theme-lotopay .admin-main { background: var(--background); }
+.theme-lotopay aside a[aria-current="page"] { color: #ffc000; }
+.theme-lotopay [data-slot="button"][class*="bg-[var(--brand-cta"] { color: #343637; }
+.theme-lotopay .credit-ui .credit-icon {
+  background: var(--brand-accent-soft);
+  box-shadow: inset 0 0 0 1px rgba(255, 192, 0, .24);
+}
+.theme-lotopay [class~="text-[#d95100]"],
+.theme-lotopay [class~="text-[#c2410c]"],
+.theme-lotopay [class~="text-[#9a3412]"] { color: #855300; }
+.theme-lotopay [class~="bg-[#fed7aa]"] { background-color: #fff3c4; }
+.theme-lotopay [class~="via-[#fff7f0]"] { --tw-gradient-via: #fffbeb; }
+
+/* Support color anchors balance, account and payment-method cards. */
+.theme-lotopay .brand-support-card {
+  border-color: color-mix(in srgb, var(--brand-support) 38%, white);
+  background: linear-gradient(135deg, #ffe5bf 0%, #fff5e7 48%, #ffffff 100%);
+  box-shadow: inset 0 3px 0 var(--brand-support), 0 3px 12px rgba(112, 60, 8, .08);
+}
+.theme-lotopay .brand-support-card:hover {
+  border-color: var(--brand-support);
+  box-shadow: inset 0 3px 0 var(--brand-support), 0 8px 22px rgba(112, 60, 8, .14);
+}
+.theme-lotopay .brand-support-card [class~="bg-cyan-100"] {
+  background: var(--brand-support);
+  color: #343637;
+}
+.theme-lotopay .credit-ui .credit-panel-header,
+.theme-lotopay .legacy-list-panel [data-slot="card-header"] {
+  background: linear-gradient(120deg, var(--brand-support-soft), #fffaf3);
+  border-bottom-color: #efd3ae;
+}
+
+.theme-pagdent {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --primary: #003882;
+  --primary-foreground: #ffffff;
+  --muted: #eef2f7;
+  --muted-foreground: #526071;
+  --accent: #e6f4ff;
+  --accent-foreground: #003882;
+  --input: #d5dde8;
+  --ring: #00a3ff;
+  --sidebar: #0f172a;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-accent: #1b2740;
+  --sidebar-accent-foreground: #f8fafc;
+  --brand-accent: #003882;
+  --brand-accent-soft: rgba(0, 163, 255, .16);
+  --brand-accent-strong: #00a3ff;
+  --brand-hover: #eff8ff;
+  --brand-cta: #003882;
+  --brand-cta-hover: #002b66;
+  --brand-gradient: linear-gradient(135deg, #003882 0%, #00a3ff 100%);
+  --auth-panel: #0b1220;
+  --auth-copy-muted: rgba(255, 255, 255, .64);
+  --auth-copy-soft: rgba(255, 255, 255, .78);
+  --auth-ssl-bg: rgba(0, 163, 255, .14);
+  --auth-ssl-border: rgba(0, 163, 255, .36);
+  --auth-ssl-shadow: rgba(0, 163, 255, .16);
+  --color-orange-50: #eff8ff;
+  --color-orange-100: #d9eeff;
+  --color-orange-200: #b6e0ff;
+  --color-orange-300: #7accff;
+  --color-orange-400: #33b4ff;
+  --color-orange-500: #00a3ff;
+  --color-orange-600: #0077cc;
+  --color-orange-700: #00529e;
+  --color-orange-800: #003882;
+  --color-orange-900: #002b66;
+  --color-orange-950: #001a40;
+  --color-cyan-50: #eff8ff;
+  --color-cyan-100: #d9eeff;
+  --color-cyan-200: #b6e0ff;
+  --color-cyan-300: #7accff;
+  --color-cyan-400: #33b4ff;
+  --color-cyan-500: #00a3ff;
+  --color-cyan-600: #0077cc;
+  --color-cyan-700: #00529e;
+  --color-cyan-800: #003882;
+  --color-cyan-900: #002b66;
+  --color-cyan-950: #001a40;
+}
+
+.theme-pagdent body,
+.theme-pagdent [data-slot="card-title"],
+.theme-pagdent h1,
+.theme-pagdent h2,
+.theme-pagdent h3 { font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; }
+.theme-pagdent .tabular-nums { font-family: var(--font-roboto-mono), ui-monospace, monospace; font-weight: 600; }
+.theme-pagdent aside { background: #0f172a; }
+
+/* África Corp Digital — extraído de africacorp.com.br/ac: petróleo #103039/#173b43,
+   laranja #e96f3c, papel #f7f9f7 e o degradê do símbolo (#bf0010 → #eb6100 → #f7801c). */
+.theme-africacorp {
+  --background: #f7f9f7;
+  --foreground: #173b43;
+  --card: #ffffff;
+  --card-foreground: #173b43;
+  /* Laranja da marca: o login usa a cor principal sobre fundo escuro (petróleo some ali). */
+  --primary: #d95e2d;
+  --primary-foreground: #ffffff;
+  --muted: #f2f6f3;
+  --muted-foreground: #507079;
+  --accent: #fbe6d9;
+  --accent-foreground: #173b43;
+  --input: #d9e4e1;
+  --ring: #e96f3c;
+  --sidebar: #103039;
+  --sidebar-foreground: #f7f9f7;
+  --sidebar-accent: #173b43;
+  --sidebar-accent-foreground: #f7f9f7;
+  --brand-accent: #d95e2d;
+  --brand-accent-soft: rgba(233, 111, 60, .16);
+  --brand-accent-strong: #e96f3c;
+  --brand-hover: #fdf3ee;
+  --brand-cta: #e96f3c;
+  --brand-cta-hover: #d95e2d;
+  --brand-gradient: linear-gradient(135deg, #bf0010 0%, #eb6100 55%, #f7801c 100%);
+  --auth-panel: #0a252b;
+  --auth-copy-muted: rgba(255, 255, 255, .64);
+  --auth-copy-soft: #d5e5e2;
+  --auth-ssl-bg: rgba(233, 111, 60, .14);
+  --auth-ssl-border: rgba(255, 169, 114, .35);
+  --auth-ssl-shadow: rgba(233, 111, 60, .16);
+  --color-orange-50: #fdf3ee;
+  --color-orange-100: #fbe6d9;
+  --color-orange-200: #ffcda9;
+  --color-orange-300: #f5a16c;
+  --color-orange-400: #f28f5c;
+  --color-orange-500: #e96f3c;
+  --color-orange-600: #d95e2d;
+  --color-orange-700: #ab552f;
+  --color-orange-800: #8a3f1f;
+  --color-orange-900: #6d2f18;
+  --color-orange-950: #3f1a0c;
+  --color-cyan-50: #f2f6f3;
+  --color-cyan-100: #dfeee8;
+  --color-cyan-200: #c2d7d2;
+  --color-cyan-300: #a9c6bb;
+  --color-cyan-400: #799690;
+  --color-cyan-500: #507079;
+  --color-cyan-600: #2b4c5a;
+  --color-cyan-700: #24515b;
+  --color-cyan-800: #173b43;
+  --color-cyan-900: #103039;
+  --color-cyan-950: #0a252b;
+}
+
+.theme-africacorp body,
+.theme-africacorp [data-slot="card-title"],
+.theme-africacorp h1,
+.theme-africacorp h2,
+.theme-africacorp h3 { font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; }
+.theme-africacorp h1,
+.theme-africacorp h2 { letter-spacing: -.03em; }
+.theme-africacorp .tabular-nums { font-family: var(--font-roboto-mono), ui-monospace, monospace; font-weight: 600; }
+.theme-africacorp aside { background: #103039; }
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+@layer base {
+  * { border-color: #dedede; }
+}
+body { font-family: "Asap", ui-sans-serif, system-ui, sans-serif; }
+.admin-main { min-width: 0; padding: 30px 38px 80px; background: #f7f7f6; }
+.legacy-panel { border: 1px solid #d9d9d9; background: #fff; border-radius: 4px; }
+.legacy-section-title { border-bottom: 1px solid #e4e4e4; padding: 13px 18px; font-size: 15px; font-weight: 700; }
+.data-label { color: #777; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.data-value { margin-top: 3px; font-size: 14px; color: #222; }
+aside { background: #080807; }
+aside a[aria-current="page"] { border-left-color: var(--brand-accent); background: var(--brand-accent-soft); color: #fff; }
+[data-slot="card"] { border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+[data-slot="card-header"] { padding-top: 18px; padding-bottom: 18px; }
+[data-slot="card-title"] { letter-spacing: -.01em; }
+[class~="rounded-[8px]"] { border-radius: 12px !important; box-shadow: 0 1px 3px rgba(15,23,42,.10); }
+[class~="rounded-[6px]"] { border-radius: 8px !important; }
+article p.mt-1.text-xs.text-muted-foreground { font-weight: 600; color: #5b6472; }
+.legacy-list-panel { overflow: hidden; }
+.legacy-list-panel [data-slot="card-header"] { background: #fffdfa; border-bottom: 1px solid #e7e1d8; }
+.legacy-list-panel table { font-size: 13px; }
+.legacy-list-panel th { background: #f5f3ef; color: #5d5a55; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.legacy-list-panel td, .legacy-list-panel th { border-color: #e5e1db; padding: 10px 12px; }
+.legacy-list-panel tbody tr:nth-child(even) { background: #fcfbf9; }
+.legacy-list-panel tbody tr:hover { background: var(--brand-hover); }
+.legacy-filter input, .legacy-filter select { border-radius: 6px; }
+[class*="xl:grid-cols-[320px"] { align-items: stretch !important; }
+[class*="xl:grid-cols-[320px"] > div { align-content: stretch; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+[class*="xl:grid-cols-[320px"] > div > section { height: 100%; }
+@media (max-width: 1023px) {
+  .admin-main { padding: 20px 16px 60px; }
+}
+[class*="xl:grid-cols-[minmax(0,1.45fr)"] { display: grid !important; grid-template-columns: minmax(0, 1.45fr) minmax(19rem, .7fr) !important; }
+[class*="md:grid-cols-[12rem"] { display: grid !important; grid-template-columns: 12rem minmax(0, 1fr) !important; }
+[class*="md:grid-cols-[12rem"] img[alt^="Selfie de"] { display: block; width: 100%; height: 288px; max-height: 288px; object-fit: cover; }
+/* G8 compliance overview: dense evidence canvas inspired by the legacy overview. */
+.admin-main > div.pt-5 > div > [data-slot="card"] { background: #fff; }
+.admin-main > div.pt-5 > div > [data-slot="card"] [data-slot="card-header"] { background: #fffdfa; }
+.admin-main > div.pt-5 > div > [data-slot="card"] [data-slot="card-content"] { min-height: 0; }
+.admin-main > div.pt-5 > div > [data-slot="card"] img[alt^="Selfie de"] { border-radius: 4px; border-color: #cfc9bf; }
+.admin-main > div.pt-5 > div > [data-slot="card"] dl { align-content: start; }
+.admin-main > div.pt-5 > div > div > [data-slot="card"] { background: #fff; }
+.admin-main > div.pt-5 > div > [data-slot="card"].financial-summary-card { background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--brand-accent) 4%, #ffffff) 100%); border-color: color-mix(in srgb, var(--brand-accent) 18%, transparent); color: #1f2937; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.05), inset 0 3px 0 var(--brand-accent); }
+.admin-main > div.pt-5 > div > [data-slot="card"].financial-summary-card [data-slot="card-header"],
+.admin-main > div.pt-5 > div > [data-slot="card"].financial-summary-card [data-slot="card-content"] { background: transparent; }
+.admin-main > div.pt-5 > div > [data-slot="card"].financial-summary-card [data-slot="card-description"] { color: #6b7280; }
+.admin-main > div.pt-5 > div > [data-slot="card"].financial-summary-card [data-slot="card-title"] { color: #111827; }
+
+.credit-ui [data-slot="card"],
+.credit-ui .credit-panel,
+.credit-ui .credit-kpi {
+  border-radius: 6px;
+  border-color: #ded8cf;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 10px 28px rgba(15, 23, 42, .04);
+}
+.credit-ui [class~="rounded-[8px]"],
+.credit-ui [class~="rounded-[6px]"] {
+  border-radius: 6px !important;
+}
+.credit-ui .credit-panel-header {
+  background: linear-gradient(180deg, #fffdf9 0%, #faf7f2 100%);
+  border-color: #e5ded4;
+}
+.credit-ui .credit-icon {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--brand-accent);
+  background: rgba(226, 87, 0, .1);
+  box-shadow: inset 0 0 0 1px rgba(226, 87, 0, .12);
+}
+.credit-ui [data-slot="badge"] {
+  border-radius: 6px;
+  font-weight: 700;
+}
+.credit-ui button,
+.credit-ui a,
+.credit-ui select {
+  cursor: pointer;
+}
+.credit-ui input,
+.credit-ui select,
+.credit-ui button {
+  min-width: 0;
+}
+.credit-ui .legacy-filter {
+  max-width: 100%;
+  overflow: hidden;
+}
+.credit-ui [data-slot="table-row"] {
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+.credit-ui [data-slot="table-row"]:hover {
+  box-shadow: inset 3px 0 0 var(--brand-accent);
+}
+.credit-ui .data-label {
+  color: #687386;
+}
+.credit-ui .data-value {
+  color: #111827;
+  font-weight: 600;
+}
+
+.credit-ui .critical-sla-alert {
+  animation: critical-sla-glow 1.6s ease-in-out infinite;
+}
+
+.credit-ui .critical-sla-bell {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  transform-origin: 50% 0%;
+  animation: critical-sla-ring .9s ease-in-out infinite;
+}
+
+.credit-ui .critical-sla-bell::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 999px;
+  border: 2px solid rgba(220, 38, 38, .35);
+  animation: critical-sla-ping 1.25s cubic-bezier(0, 0, .2, 1) infinite;
+}
+
+@keyframes critical-sla-ring {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  10% { transform: rotate(16deg) scale(1.08); }
+  20% { transform: rotate(-14deg) scale(1.08); }
+  30% { transform: rotate(11deg) scale(1.06); }
+  40% { transform: rotate(-8deg) scale(1.04); }
+  50% { transform: rotate(5deg) scale(1.02); }
+  60% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes critical-sla-ping {
+  0% { opacity: .85; transform: scale(.72); }
+  80%, 100% { opacity: 0; transform: scale(1.55); }
+}
+
+@keyframes critical-sla-glow {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(220, 38, 38, .08), 0 8px 18px rgba(220, 38, 38, .08); }
+  50% { box-shadow: 0 0 0 5px rgba(220, 38, 38, .14), 0 14px 28px rgba(220, 38, 38, .16); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credit-ui .critical-sla-alert,
+  .credit-ui .critical-sla-bell,
+  .credit-ui .critical-sla-bell::after {
+    animation: none;
+  }
+}
+
+/* GV8 Capital: scoped tokens preserve all existing tenants and status colors. */
+.theme-gv8 {
+  --background: #f4f6f7;
+  --foreground: #0d2534;
+  --card: #ffffff;
+  --card-foreground: #0d2534;
+  --primary: #c1a01e;
+  --primary-foreground: #0d2534;
+  --muted: #eaf0f3;
+  --muted-foreground: #526672;
+  --accent: #f6f1dc;
+  --accent-foreground: #0d2534;
+  --input: #cbd5db;
+  --ring: #c1a01e;
+  --sidebar: #0d2534;
+  --sidebar-foreground: #f4f6f7;
+  --sidebar-accent: #1c3b4b;
+  --sidebar-accent-foreground: #ffffff;
+  --brand-accent: #0d2534;
+  --brand-accent-soft: rgba(193, 160, 30, .14);
+  --brand-accent-strong: #c1a01e;
+  --brand-hover: #f6f1dc;
+  --brand-cta: #c1a01e;
+  --brand-cta-hover: #d2b43e;
+  --brand-gradient: linear-gradient(135deg, #0d2534, #1c3b4b);
+  --credit-brand-accent: #c1a01e;
+  --credit-brand-end: #0d2534;
+  --auth-panel: #0d2534;
+  --auth-copy-muted: rgba(255, 255, 255, .7);
+  --auth-copy-soft: rgba(255, 255, 255, .82);
+  --auth-ssl-bg: rgba(193, 160, 30, .12);
+  --auth-ssl-border: rgba(193, 160, 30, .4);
+  --auth-ssl-shadow: rgba(193, 160, 30, .12);
+  --color-orange-50: #faf8ee;
+  --color-orange-100: #f2ebcb;
+  --color-orange-200: #e4d78f;
+  --color-orange-300: #d5bf53;
+  --color-orange-400: #cbb039;
+  --color-orange-500: #c1a01e;
+  --color-orange-600: #816b14;
+  --color-orange-700: #665310;
+  --color-orange-800: #4c4014;
+  --color-orange-900: #0d2534;
+  --color-orange-950: #071923;
+  --font-sans: var(--font-roboto), Arial, sans-serif;
+}
+.theme-gv8 body { font-family: var(--font-roboto), Arial, sans-serif; }
+.theme-gv8 aside { background: var(--sidebar); }
+.theme-gv8 .admin-main { background: var(--background); }
+.theme-gv8 .credit-ui .credit-icon {
+  background: var(--brand-accent-soft);
+  box-shadow: inset 0 0 0 1px rgba(193, 160, 30, .24);
+}
+.theme-gv8 [class~="text-[#c2410c]"],
+.theme-gv8 [class~="text-[#9a3412]"] { color: #0d2534; }
+.theme-gv8 [class~="bg-[#fed7aa]"] { background-color: #f2ebcb; }
+.theme-gv8 [class~="via-[#fff7f0]"] { --tw-gradient-via: #faf8ee; }
+.theme-gv8 .legacy-list-panel [data-slot="card-header"],
+.theme-gv8 .credit-ui .credit-panel-header { background: #f5f7f8; }
+
+.motor-risco {
+  --panel: #ffffff;
+  --panel-2: #f4f7fb;
+  --shell: #ffffff;
+  --border: rgba(15, 23, 42, 0.08);
+  --text: #0f172a;
+  --muted: #64748b;
+  --chart-grid: #e2e8f0;
+  --chart-axis: #64748b;
+  color: var(--text);
+}
+.motor-risco .kpi-card { transition: transform 0.2s ease; }
+.motor-risco .kpi-value { font-variant-numeric: tabular-nums; }
+.motor-risco .sparkline { display: block; flex-shrink: 0; }
+.motor-risco .daily-bar {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: motor-bar-rise 0.7s ease both;
+}
+.motor-risco .daily-bar-pulse {
+  animation: motor-bar-rise 0.7s ease both, motor-bar-pulse 1.6s ease-in-out 0.7s infinite;
+}
+.motor-risco .queue-row td { transition: background 0.15s ease; }
+.motor-risco .queue-row:hover td { background: var(--brand-hover); }
+@keyframes motor-bar-rise {
+  from { transform: scaleY(0.08); }
+  to { transform: scaleY(1); }
+}
+@keyframes motor-bar-pulse {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motor-risco .daily-bar,
+  .motor-risco .daily-bar-pulse { animation: none; }
+}
+
+.theme-vlcapital {
+  --vl-green: #0b3b2c;
+  --vl-gold: #c5a059;
+  --vl-charcoal: #1e293b;
+  --background: #f3f5f1;
+  --foreground: var(--vl-charcoal);
+  --card: #ffffff;
+  --card-foreground: var(--vl-charcoal);
+  --primary: var(--vl-green);
+  --primary-foreground: #ffffff;
+  --muted: #e9eee9;
+  --muted-foreground: #4f5e58;
+  --accent: #e7efe9;
+  --accent-foreground: var(--vl-green);
+  --input: #c8d2cc;
+  --ring: #6f572a;
+  --sidebar: var(--vl-green);
+  --sidebar-foreground: #ffffff;
+  --sidebar-accent: #174b3b;
+  --sidebar-accent-foreground: #ffffff;
+  --brand-accent: #765920;
+  --brand-accent-soft: #c5a05926;
+  --brand-accent-strong: var(--vl-gold);
+  --brand-hover: #f1f5f1;
+  --brand-cta: var(--vl-green);
+  --brand-cta-hover: #174b3b;
+  --brand-gradient: linear-gradient(135deg, var(--vl-green), #174b3b);
+  --credit-brand-accent: #98763a;
+  --credit-brand-end: var(--vl-green);
+  --font-sans: var(--font-inter), Arial, sans-serif;
+  --color-orange-50: #fcf8ee;
+  --color-orange-100: #f5ead4;
+  --color-orange-200: #e9d5ad;
+  --color-orange-300: #dabb83;
+  --color-orange-400: #c5a059;
+  --color-orange-500: #a48243;
+  --color-orange-600: #805f29;
+  --color-orange-700: #6b4e20;
+  --color-orange-800: #543d1a;
+  --color-orange-900: #423017;
+  --color-orange-950: #302114;
+}
+
+.theme-vlcapital body { font-family: var(--font-sans); }
+.theme-vlcapital :is(h1, h2, [data-slot="dialog-title"]) {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+.theme-vlcapital .admin-sidebar { background: var(--sidebar); }
+.theme-vlcapital .admin-sidebar a[aria-current="page"] { color: #f0dcb3; }
+.theme-vlcapital .admin-shell header { border-bottom-color: #c5a05966; }
+.theme-vlcapital .credit-ui .credit-panel-header,
+.theme-vlcapital .legacy-list-panel [data-slot="card-header"] {
+  background: #f7f8f4;
+  border-bottom-color: #c5a05966;
+}
+.theme-vlcapital .legacy-list-panel th { background: #e9eee9; color: var(--vl-green); }
+.theme-vlcapital [class~="text-[#d95100]"],
+.theme-vlcapital [class~="text-[#c2410c]"],
+.theme-vlcapital [class~="text-[#9a3412]"] { color: var(--brand-accent); }
+.theme-vlcapital [class~="bg-[#fed7aa]"] { background-color: #f5ead4; }
+.theme-vlcapital [class~="via-[#fff7f0]"] { --tw-gradient-via: #fcf8ee; }
+
+.vl-auth {
+  --primary: var(--vl-gold);
+  --primary-foreground: #132b23;
+  --ring: var(--vl-gold);
+  --auth-copy-muted: #c9d6cb;
+  background: #102c24;
+}
+.vl-auth :is(input, button, a):focus-visible {
+  outline: 2px solid var(--vl-gold);
+  outline-offset: 2px;
+}
+.vl-auth [data-variant="outline"] {
+  border-color: #789186;
+  background: transparent;
+  color: #ffffff;
+}
+.vl-auth [data-variant="outline"]:hover {
+  background: #174b3b;
+  color: #ffffff;
+}
+.vl-auth input::placeholder { color: #a7b9ae; }
+.vl-auth input:not([name="token"]) { border-color: #789186; }
+.vl-auth main > div { margin-top: 0; }
+.vl-auth input[name="token"] + div > span { min-width: 0; }
+.vl-nav-toggle { display: none; }
+
+@media (max-width: 1023px) {
+  .vl-auth { grid-template-rows: auto 1fr; }
+  .theme-vlcapital .admin-shell { grid-template-columns: minmax(0, 1fr) !important; }
+  .theme-vlcapital .admin-sidebar { width: 100%; min-width: 0; min-height: 0; }
+  .vl-sidebar-header { display: flex; align-items: center; justify-content: space-between; }
+  .vl-sidebar-logo { width: 94px; margin: 0; }
+  .vl-nav-toggle { display: inline-flex; }
+  #vl-admin-navigation[data-mobile-open="false"] { display: none; }
+  .theme-vlcapital .admin-main { padding-inline: 0; }
+  .theme-vlcapital .admin-main [aria-busy="true"] { overflow: hidden; }
+  .theme-vlcapital .admin-main [class*="xl:grid-cols-[minmax(0,1.45fr)"],
+  .theme-vlcapital .admin-main [class*="md:grid-cols-[12rem"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+:root {
+  --font-roboto: Arial, sans-serif;
+  --font-inter: system-ui, sans-serif;
+  --font-roboto-mono: ui-monospace, monospace;
+}

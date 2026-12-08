@@ -1,0 +1,134 @@
+.auth-scene {
+  --auth-amber: #ffc281;
+  --auth-muted: #cbd3df;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: clamp(1rem, 5vw, 5rem);
+  color: #fff;
+  color-scheme: dark;
+  background:
+    linear-gradient(105deg, #0a111bc9 0%, #0a111b50 55%, #0a111bb8 100%),
+    #121d2b url("/login-credito.webp") 45% center / cover no-repeat;
+}
+
+.auth-layout {
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  width: min(100%, 70rem);
+  min-height: 35rem;
+  border: 1px solid #e7efff52;
+  border-radius: 1.75rem;
+  box-shadow: 0 2rem 6rem #04091382, inset 0 0 0 1px #dce8ff13;
+  background: linear-gradient(120deg, #1a2c4220, #111b2f45);
+  overflow: hidden;
+}
+
+.auth-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: clamp(2rem, 4.5vw, 4rem);
+  background: linear-gradient(8deg, #090f1ade 0%, #0b14213d 75%);
+}
+
+.auth-brand {
+  width: 10rem;
+  height: auto;
+  filter: drop-shadow(0 2px 8px #060c18b3);
+}
+
+.auth-intro-copy h1 {
+  margin: .35rem 0 .65rem;
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -.062em;
+  line-height: 1;
+}
+
+.auth-intro-copy p:first-child {
+  color: var(--auth-amber);
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.auth-intro-copy p:last-child {
+  max-width: 22rem;
+  color: #edf1f7;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.auth-glass {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding: clamp(2rem, 4.2vw, 4rem);
+  border-left: 1px solid #e9f0ff40;
+  background: linear-gradient(150deg, #24374bbb, #0b1425e6 70%);
+  box-shadow: inset 0 1px 0 #fff2, inset 1px 0 0 #fff1;
+  backdrop-filter: blur(22px) saturate(135%);
+}
+
+.auth-content { display: grid; gap: 1.8rem; min-width: 0; }
+.auth-title { font-size: clamp(1.65rem, 3vw, 2.25rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.13; }
+.auth-description { margin-top: .65rem; color: var(--auth-muted); font-size: .95rem; line-height: 1.5; overflow-wrap: anywhere; }
+.auth-label { display: grid; gap: .5rem; color: #f2f5fa; font-size: .9rem; font-weight: 600; }
+.auth-input {
+  width: 100%;
+  min-height: 3.4rem;
+  padding: .75rem 1rem;
+  border: 1px solid #afbdd168;
+  border-radius: .625rem;
+  background: #0e1828a8;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 400;
+  outline: none;
+}
+
+.auth-input::placeholder { color: #b3c0d3; }
+.auth-input:focus { border-color: var(--auth-amber); box-shadow: 0 0 0 3px #ffc28133; }
+.auth-input[type="password"], .auth-password .auth-input { padding-right: 3.3rem; }
+.auth-input:autofill { border-color: #afbdd1; }
+.auth-link { color: var(--auth-amber); font-size: .9rem; font-weight: 600; text-decoration: none; }
+.auth-link:hover { text-decoration: underline; text-underline-offset: .25rem; }
+
+.auth-glass .auth-submit {
+  width: 100%;
+  min-height: 3.4rem;
+  border: 1px solid #ffddae;
+  border-radius: .625rem;
+  background: linear-gradient(115deg, #ffc98d, #ffab60);
+  color: #211406;
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.auth-glass .auth-submit:hover { background: #ffce9b; }
+.auth-glass .auth-submit:disabled { opacity: .7; }
+.auth-glass .auth-secondary {
+  width: 100%;
+  min-height: 3.25rem;
+  border-color: #afbdd168;
+  border-radius: .625rem;
+  background: #0e18287a;
+  color: #f2f5fa;
+  font-size: .95rem;
+}
+.auth-glass .auth-secondary:hover { background: #2b394b; color: #fff; }
+.auth-glass :is(a, button):focus-visible { outline: 2px solid var(--auth-amber); outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .auth-scene { padding: 1rem; }
+  .auth-layout { grid-template-columns: minmax(0, 1fr); max-width: 30rem; min-height: auto; border-radius: 1.25rem; }
+  .auth-intro { padding: 1.5rem; gap: 1rem; }
+  .auth-intro-copy h1 { font-size: 2.5rem; }
+  .auth-brand { width: 8rem; }
+  .auth-glass { border-top: 1px solid #e9f0ff40; border-left: 0; padding: 1.5rem; }
+}
